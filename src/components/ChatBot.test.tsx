@@ -67,9 +67,7 @@ describe("ChatBot", () => {
     render(<ChatBot />);
     fireEvent.click(screen.getByRole("button", { name: "Open chat" }));
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Close chat panel" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Close chat panel" }));
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });

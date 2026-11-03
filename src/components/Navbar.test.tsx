@@ -3,13 +3,25 @@ import { render, screen } from "@testing-library/react";
 import { Navbar } from "./Navbar";
 
 describe("Navbar", () => {
-  it("renders Home and Expense as inert buttons when rendered", () => {
+  it("links Home to /home when rendered", () => {
     render(<Navbar />);
 
-    for (const label of ["Home", "Expense"]) {
-      const button = screen.getByRole("button", { name: label });
-      expect(button).toHaveAttribute("type", "button");
-    }
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
+      "href",
+      "/home",
+    );
+    expect(
+      screen.queryByRole("button", { name: "Home" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("renders Expense as an inert button when rendered", () => {
+    render(<Navbar />);
+
+    expect(screen.getByRole("button", { name: "Expense" })).toHaveAttribute(
+      "type",
+      "button",
+    );
   });
 
   it("renders Sign up and Login as links to their routes when rendered", () => {

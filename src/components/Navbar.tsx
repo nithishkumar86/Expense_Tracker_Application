@@ -8,12 +8,12 @@ export function Navbar() {
         className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
       >
         <div className="flex items-center gap-6">
-          <button
-            type="button"
+          <Link
+            href="/home"
             className="text-sm font-medium text-blue-900 transition-colors hover:text-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
           >
             Home
-          </button>
+          </Link>
           <button
             type="button"
             className="text-sm font-medium text-blue-900 transition-colors hover:text-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
