@@ -152,3 +152,46 @@ Follow the CLAUDE.md loop: advisor before and after coding, then `checks.md`, th
 Phase 2 (packages, done) → Phase 3 (SQL, given to the user to run) → Phase 4–7 (lib, proxy, components, pages) → Phase 8–10 (tests, Playwright, delivery).
 
 
+
+
+# 3 Home Design
+
+
+# Home Page Plan 
+
+**Route:** `/home`. The page is fully static, with no backend.
+
+## Layout (top to bottom)
+| Section | Content |
+|---|---|
+| **Welcome header** | "Welcome Back, {name}!" |
+| **Expense summary (center)** | One large panel holding two stat cards: **Last month expenses** (56,000) and **Last week expenses** (10,000) |
+| **Importance of expenses** | A row of 4 info cards, each with a short title and one line |
+| **Chatbot** | A round "Bot" button, floating at the bottom right |
+
+On desktop, the four cards sit in one row. On mobile, they stack, and the bot button stays fixed in the corner.
+
+## Placeholder content
+- **Name:** a sample constant for now. Later it comes from the user's profile.
+- **Amounts:** sample numbers from your wireframe, stored as integer minor units per `coding-styles.md`. A single currency constant controls how they display.
+- **Four cards (my wording, easy to edit):** Know where your money goes, Plan your budget, Save more, Avoid surprises.
+
+## Chatbot (UI only)
+- Click the Bot button to open a small chat panel with a greeting message and an input.
+- Sending a message shows it in the chat, then a fixed placeholder reply appears: "I'll be able to answer once I'm connected."
+- State lives in the component only. There's no API call and nothing is saved.
+
+## Components (`src/components/`)
+- `WelcomeHeader.tsx`
+- `ExpenseSummary.tsx` and `StatCard.tsx`
+- `ImportanceSection.tsx` and `ImportanceCard.tsx`
+- `ChatBot.tsx` (the only Client Component, since it needs state)
+- `src/app/home/page.tsx` assembles them.
+- Sample data: `src/lib/home-sample-data.ts`.
+- All components use named exports and typed props.
+
+## Design
+Follow the `homepage-design` skill: brand blue accent, white rounded cards, soft shadows, 8px spacing grid, one font family, and visible focus rings. I'm treating the green in your wireframe as a sketch fill, not a theme color.
+
+
+
