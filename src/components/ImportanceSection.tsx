@@ -10,7 +10,7 @@ export function ImportanceSection({ cards }: ImportanceSectionProps) {
     <section aria-labelledby="importance-heading">
       <h2
         id="importance-heading"
-        className="text-xl font-semibold text-text md:text-2xl"
+        className="text-xl font-semibold leading-[1.2] text-text md:text-2xl"
       >
         Why expense tracking matters
       </h2>

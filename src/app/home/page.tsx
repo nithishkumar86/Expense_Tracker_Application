@@ -14,7 +14,7 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-bg">
+    <div className="flex min-h-full flex-1 flex-col">
       <Navbar />
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8 pb-24 md:gap-12 md:px-6 md:py-12">
         <WelcomeHeader name={SAMPLE_USER_NAME} />

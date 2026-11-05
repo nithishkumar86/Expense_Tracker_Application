@@ -13,9 +13,9 @@ export function StatCard({ label, amountMinorUnits, currency }: StatCardProps) {
   }).format(amountMinorUnits / 100);
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
-      <p className="text-sm text-text-muted">{label}</p>
-      <p className="mt-2 text-[28px] font-bold tabular-nums text-text md:text-4xl">
+    <div className="rounded-xl border border-border bg-brand-tint p-6 shadow-sm">
+      <p className="text-sm leading-normal text-text-muted">{label}</p>
+      <p className="mt-2 text-[28px] font-bold leading-[1.2] tabular-nums text-text md:text-4xl">
         {formatted}
       </p>
     </div>

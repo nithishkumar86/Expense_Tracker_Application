@@ -99,10 +99,10 @@ export function ChatBot() {
           onKeyDown={handlePanelKeyDown}
           className="fixed bottom-24 right-6 z-50 flex max-h-[70vh] w-80 flex-col rounded-2xl border border-border bg-surface shadow-lg"
         >
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <div className="flex items-center justify-between border-b border-border px-4 py-2">
             <h2
               id="chatbot-heading"
-              className="text-sm font-semibold text-text"
+              className="text-xl font-semibold leading-[1.2] text-text md:text-2xl"
             >
               Chat
             </h2>
@@ -110,33 +110,45 @@ export function ChatBot() {
               type="button"
               onClick={closePanel}
               aria-label="Close chat panel"
-              className="rounded-full p-1 text-text-muted hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
-              ✕
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4l12 12M16 4L4 16" />
+              </svg>
             </button>
           </div>
           <div
             role="log"
             aria-live="polite"
-            className="flex-1 space-y-3 overflow-y-auto px-4 py-3"
+            className="flex-1 space-y-4 overflow-y-auto p-4"
           >
             {messages.map((message) => (
               <p
                 key={message.id}
                 className={
                   message.role === "user"
-                    ? "ml-auto max-w-[85%] rounded-lg bg-brand px-3 py-2 text-sm text-white"
-                    : "mr-auto max-w-[85%] rounded-lg bg-brand-tint px-3 py-2 text-sm text-text"
+                    ? "ml-auto max-w-[85%] rounded-lg bg-brand px-4 py-2 text-sm leading-normal text-white"
+                    : "mr-auto max-w-[85%] rounded-lg bg-brand-tint px-4 py-2 text-sm leading-normal text-text"
                 }
               >
                 {message.text}
               </p>
             ))}
           </div>
-          <form onSubmit={handleSubmit} className="border-t border-border p-3">
+          <form onSubmit={handleSubmit} className="border-t border-border p-4">
             <label
               htmlFor="chatbot-input"
-              className="mb-2 block text-sm font-semibold text-text"
+              className="mb-2 block text-sm font-semibold leading-normal text-text"
             >
               Your message
             </label>
@@ -148,7 +160,7 @@ export function ChatBot() {
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 maxLength={500}
-                className="h-11 flex-1 rounded-lg border border-border px-3 text-sm text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="h-11 flex-1 rounded-lg border border-border px-4 text-sm text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               />
               <button
                 type="submit"
@@ -168,7 +180,19 @@ export function ChatBot() {
         aria-expanded={isOpen}
         className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lg hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        Bot
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2.5 9.5a6.5 6.5 0 1 1 3.1 5.54L2.5 16l1-2.86A6.47 6.47 0 0 1 2.5 9.5Z" />
+        </svg>
       </button>
     </>
   );

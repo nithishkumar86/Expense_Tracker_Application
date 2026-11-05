@@ -7,7 +7,7 @@ describe("WelcomeHeader", () => {
     render(<WelcomeHeader name="Arun" />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Welcome Back, Arun!" }),
+      screen.getByRole("heading", { level: 1, name: "Welcome back, Arun!" }),
     ).toBeInTheDocument();
   });
 });
