@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { LogoutButton } from "@/components/LogoutButton";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { HOME_PATH } from "@/lib/auth/route-guard";
+import { EXPENSES_PATH, HOME_PATH } from "@/lib/auth/route-guard";
+
+type AppTab = "home" | "expenses";
 
 interface NavbarProps {
   /**
@@ -10,13 +12,23 @@ interface NavbarProps {
    * signed-in user, so the navbar never has to look up the session itself.
    */
   variant?: "public" | "app";
+  /** The app tab for the current page, highlighted and marked aria-current. */
+  current?: AppTab;
 }
+
+const APP_TABS: readonly { tab: AppTab; label: string; href: string }[] = [
+  { tab: "home", label: "Home", href: HOME_PATH },
+  { tab: "expenses", label: "Expense", href: EXPENSES_PATH },
+];
 
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
-const NAV_LINK = `text-sm font-medium text-text transition-colors hover:text-brand-text ${FOCUS_RING}`;
+const NAV_LINK = `text-sm transition-colors hover:text-brand-text ${FOCUS_RING}`;
+const NAV_LINK_IDLE = "font-medium text-text";
+const NAV_LINK_ACTIVE =
+  "font-semibold text-brand-text underline decoration-2 underline-offset-8";
 
-export function Navbar({ variant = "public" }: NavbarProps) {
+export function Navbar({ variant = "public", current }: NavbarProps) {
   const isApp = variant === "app";
 
   return (
@@ -32,19 +44,20 @@ export function Navbar({ variant = "public" }: NavbarProps) {
           >
             Expense Tracker
           </Link>
-          {isApp && (
-            <>
-              <Link href={HOME_PATH} className={NAV_LINK}>
-                Home
-              </Link>
-              <Link
-                href={`${HOME_PATH}#expense-summary-heading`}
-                className={NAV_LINK}
-              >
-                Expense
-              </Link>
-            </>
-          )}
+          {isApp &&
+            APP_TABS.map(({ tab, label, href }) => {
+              const isCurrent = tab === current;
+              return (
+                <Link
+                  key={tab}
+                  href={href}
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={`${NAV_LINK} ${isCurrent ? NAV_LINK_ACTIVE : NAV_LINK_IDLE}`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
         </div>
         <div className="flex items-center gap-3">
           {isApp ? (

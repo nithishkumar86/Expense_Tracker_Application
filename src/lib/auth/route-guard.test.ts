@@ -1,9 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { HOME_PATH, resolveAuthRedirect } from "./route-guard";
+import { EXPENSES_PATH, HOME_PATH, resolveAuthRedirect } from "./route-guard";
 
 describe("resolveAuthRedirect", () => {
-  it("points HOME_PATH at /home", () => {
+  it("points HOME_PATH at /home and EXPENSES_PATH at /expenses", () => {
     expect(HOME_PATH).toBe("/home");
+    expect(EXPENSES_PATH).toBe("/expenses");
+  });
+
+  it("redirects to /login when visiting /expenses without a session", () => {
+    expect(resolveAuthRedirect("/expenses", false)).toBe("/login");
+  });
+
+  it("redirects to /login when visiting a nested expenses path without a session", () => {
+    expect(resolveAuthRedirect("/expenses/new", false)).toBe("/login");
+  });
+
+  it("allows visiting /expenses with a session", () => {
+    expect(resolveAuthRedirect("/expenses", true)).toBeNull();
   });
 
   it("redirects to /login when visiting /home without a session", () => {

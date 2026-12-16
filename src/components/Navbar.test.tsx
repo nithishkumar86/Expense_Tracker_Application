@@ -55,7 +55,7 @@ describe("Navbar", () => {
   });
 
   describe("app variant", () => {
-    it("links Home to /home and Expense to the expense summary", () => {
+    it("links Home to /home and Expense to /expenses", () => {
       render(<Navbar variant="app" />);
 
       expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
@@ -64,7 +64,31 @@ describe("Navbar", () => {
       );
       expect(screen.getByRole("link", { name: "Expense" })).toHaveAttribute(
         "href",
-        "/home#expense-summary-heading",
+        "/expenses",
+      );
+    });
+
+    it("marks only Home as the current page when current is home", () => {
+      render(<Navbar variant="app" current="home" />);
+
+      expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+      expect(screen.getByRole("link", { name: "Expense" })).not.toHaveAttribute(
+        "aria-current",
+      );
+    });
+
+    it("marks only Expense as the current page when current is expenses", () => {
+      render(<Navbar variant="app" current="expenses" />);
+
+      expect(screen.getByRole("link", { name: "Expense" })).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+      expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute(
+        "aria-current",
       );
     });
 

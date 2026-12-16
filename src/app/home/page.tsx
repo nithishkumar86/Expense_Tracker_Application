@@ -16,7 +16,7 @@ import {
 export default function HomePage() {
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <Navbar variant="app" />
+      <Navbar variant="app" current="home" />
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8 pb-24 md:gap-12 md:px-6 md:py-12">
         <Suspense fallback={<HomeGreetingSkeleton />}>
           <HomeGreeting />
