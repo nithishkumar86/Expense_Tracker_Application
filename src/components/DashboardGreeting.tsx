@@ -15,7 +15,7 @@ export async function DashboardGreeting() {
 
   if (name === null) {
     return (
-      <p className="text-red-600">
+      <p className="text-danger">
         We couldn&apos;t load your profile. Please try again.
       </p>
     );
@@ -23,8 +23,8 @@ export async function DashboardGreeting() {
 
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="text-2xl font-semibold text-blue-950">Hi, {name}</h1>
-      <p className="text-blue-700">No expenses yet.</p>
+      <h1 className="text-2xl font-semibold text-text">Hi, {name}</h1>
+      <p className="text-text-muted">No expenses yet.</p>
     </div>
   );
 }

@@ -36,4 +36,15 @@ describe("Navbar", () => {
       "/login",
     );
   });
+
+  it("places the theme toggle after the Login link when rendered", () => {
+    render(<Navbar />);
+
+    const login = screen.getByRole("link", { name: "Login" });
+    const toggle = screen.getByRole("button", { name: "Switch to dark mode" });
+
+    expect(
+      login.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 });

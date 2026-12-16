@@ -4,7 +4,7 @@ import { FeaturesSection } from "@/components/FeaturesSection";
 
 export default function Home() {
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-white">
+    <div className="flex min-h-full flex-1 flex-col bg-bg">
       <Navbar />
       <main className="flex-1">
         <Hero />

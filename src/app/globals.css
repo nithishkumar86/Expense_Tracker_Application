@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #0f172a;
   --brand: #2563eb;
   --brand-hover: #1d4ed8;
+  --brand-text: var(--brand);
   --brand-tint: #eff6ff;
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -15,11 +17,27 @@
   --danger: #dc2626;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --brand-text: #60a5fa;
+  --brand-tint: #17233d;
+  --bg: #0b1220;
+  --surface: #111827;
+  --border: #27324a;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --success: #4ade80;
+  --danger: #f87171;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
+  --color-brand-text: var(--brand-text);
   --color-brand-tint: var(--brand-tint);
   --color-bg: var(--bg);
   --color-surface: var(--surface);

@@ -28,13 +28,13 @@ export function LoginForm() {
         type="password"
         autoComplete="current-password"
       />
-      <p aria-live="polite" className="text-sm text-red-600">
+      <p aria-live="polite" className="text-sm text-danger">
         {state.message}
       </p>
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
+        className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover disabled:opacity-60"
       >
         {pending ? "Logging in…" : "Login"}
       </button>

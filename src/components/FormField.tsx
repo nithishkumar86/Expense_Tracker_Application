@@ -17,7 +17,7 @@ export function FormField({
 }: FormFieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-blue-900">
+      <label htmlFor={id} className="text-sm font-medium text-text">
         {label}
       </label>
       <input
@@ -27,7 +27,7 @@ export function FormField({
         required
         autoComplete={autoComplete}
         defaultValue={defaultValue}
-        className="rounded-lg border border-blue-200 px-3 py-2 text-sm text-blue-950 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+        className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       />
     </div>
   );
