@@ -3,6 +3,10 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formText, loginSchema, type AuthFormState } from "@/lib/auth/schemas";
+import {
+  isServiceUnreachable,
+  SERVICE_UNAVAILABLE_MESSAGE,
+} from "@/lib/auth/service-errors";
 
 const INVALID_CREDENTIALS = "Invalid email or password.";
 
@@ -27,16 +31,23 @@ export async function login(
     const supabase = await createClient();
     const { error } = await supabase.auth.signInWithPassword(parsed.data);
 
-    // One message for every failure, so it never reveals which emails exist.
     if (error) {
-      return fail(INVALID_CREDENTIALS);
+      // Log only name, code and status, never the email or password.
+      console.error("login failed:", error.name, error.code, error.status);
+      // The outage message depends only on reachability, so it reveals
+      // nothing about which emails exist.
+      return fail(
+        isServiceUnreachable(error)
+          ? SERVICE_UNAVAILABLE_MESSAGE
+          : INVALID_CREDENTIALS,
+      );
     }
   } catch (error) {
     console.error(
       "login threw:",
       error instanceof Error ? error.name : "unknown",
     );
-    return fail(INVALID_CREDENTIALS);
+    return fail(SERVICE_UNAVAILABLE_MESSAGE);
   }
 
   // Outside the try: redirect() works by throwing.

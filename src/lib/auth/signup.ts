@@ -3,6 +3,10 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formText, signupSchema, type AuthFormState } from "@/lib/auth/schemas";
+import {
+  isServiceUnreachable,
+  SERVICE_UNAVAILABLE_MESSAGE,
+} from "@/lib/auth/service-errors";
 
 const GENERIC_SIGNUP_ERROR = "Something went wrong creating your account.";
 
@@ -40,9 +44,13 @@ export async function signup(
       return fail("Account already exists, please log in.");
     }
     if (error) {
-      // Log only the code and status, never the email or password.
-      console.error("signup failed:", error.code, error.status);
-      return fail(GENERIC_SIGNUP_ERROR);
+      // Log only name, code and status, never the email or password.
+      console.error("signup failed:", error.name, error.code, error.status);
+      return fail(
+        isServiceUnreachable(error)
+          ? SERVICE_UNAVAILABLE_MESSAGE
+          : GENERIC_SIGNUP_ERROR,
+      );
     }
     if (!data.session) {
       // Supabase returns no session while "Confirm email" is still on.
@@ -54,7 +62,7 @@ export async function signup(
       "signup threw:",
       error instanceof Error ? error.name : "unknown",
     );
-    return fail(GENERIC_SIGNUP_ERROR);
+    return fail(SERVICE_UNAVAILABLE_MESSAGE);
   }
 
   // Outside the try: redirect() works by throwing.
