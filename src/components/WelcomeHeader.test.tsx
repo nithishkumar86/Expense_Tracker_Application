@@ -10,4 +10,12 @@ describe("WelcomeHeader", () => {
       screen.getByRole("heading", { level: 1, name: "Welcome back, Arun!" }),
     ).toBeInTheDocument();
   });
+
+  it("renders a generic welcome heading when no name is given", () => {
+    render(<WelcomeHeader />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Welcome back!" }),
+    ).toBeInTheDocument();
+  });
 });

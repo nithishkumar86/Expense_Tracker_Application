@@ -49,7 +49,7 @@ describe("signup", () => {
     } as unknown as MockSupabaseClient);
   }
 
-  it("redirects to /dashboard when signup succeeds with a session", async () => {
+  it("redirects to /home when signup succeeds with a session", async () => {
     vi.mocked(createClient).mockResolvedValue({
       auth: {
         signUp: vi
@@ -69,7 +69,7 @@ describe("signup", () => {
       ),
     ).rejects.toThrow("REDIRECT");
 
-    expect(redirect).toHaveBeenCalledWith("/dashboard");
+    expect(redirect).toHaveBeenCalledWith("/home");
   });
 
   it("returns an already-registered message when the email exists", async () => {

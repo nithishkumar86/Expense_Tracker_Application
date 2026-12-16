@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { HOME_PATH } from "@/lib/auth/route-guard";
 import { formText, signupSchema, type AuthFormState } from "@/lib/auth/schemas";
 import {
   isServiceUnreachable,
@@ -66,5 +67,5 @@ export async function signup(
   }
 
   // Outside the try: redirect() works by throwing.
-  redirect("/dashboard");
+  redirect(HOME_PATH);
 }

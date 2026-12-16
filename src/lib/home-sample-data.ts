@@ -1,5 +1,3 @@
-export const SAMPLE_USER_NAME = "Arun";
-
 export const HOME_CURRENCY = "INR";
 
 export const LAST_MONTH_EXPENSES_MINOR_UNITS = 5_600_000;

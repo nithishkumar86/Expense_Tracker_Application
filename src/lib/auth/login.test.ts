@@ -36,7 +36,7 @@ describe("login", () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
   });
 
-  it("redirects to /dashboard when the credentials are valid", async () => {
+  it("redirects to /home when the credentials are valid", async () => {
     vi.mocked(createClient).mockResolvedValue({
       auth: {
         signInWithPassword: vi.fn().mockResolvedValue({ error: null }),
@@ -50,7 +50,7 @@ describe("login", () => {
       ),
     ).rejects.toThrow("REDIRECT");
 
-    expect(redirect).toHaveBeenCalledWith("/dashboard");
+    expect(redirect).toHaveBeenCalledWith("/home");
   });
 
   it("returns a generic invalid-credentials message when Supabase rejects the login", async () => {
